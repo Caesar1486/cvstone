@@ -53,6 +53,8 @@ Packet codecs are pure Python (`schema/packets.py`), branched by `ver >= <protoc
 | 0.11.17 | 1.26.70 | 2259 |
 | 0.11.18 | 1.26.71 | 2259 |
 
+另需 `bedrock-protocol>=0.5.1`（EndstoneMC 的 Python 协议库，`pip install` 时会随 wheel 的依赖一起装上）。
+
 ```bash
 python3.12 -m venv ~/esproj/.venv
 source ~/esproj/.venv/bin/activate
