@@ -7,7 +7,7 @@ name = "endstone-crossversion"
 version = "1.0.19"
 description = "Endstone 跨版本协议支持：把旧版 Bedrock 客户端翻译到 1.26 服务端协议，当前只维护 1.16.201（422）"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["bedrock-protocol>=0.5.1"]
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Caesar1486" }]
