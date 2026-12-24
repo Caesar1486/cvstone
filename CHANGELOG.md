@@ -3,6 +3,22 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-24
+
+### Added
+
+- 内置网关：插件启用时从 [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway) 的 Release 下载源码到 `plugins/crossversion/gateway/`，自动 `npm install` 并在 `listen_port`（默认 19140）拉起 `node proxy.js`；卸载时停止。19140 已有服务时跳过。
+- 配置新增 `[gateway]`：`auto_launch`、`listen_port`、`upstream_port`、`release`（默认 `v1.1.1`）。
+- `gateway.py`：下载 zip、检查 Node/npm、写网关 `config.json`、启动后检查进程是否存活并记录 `gateway.out` 尾部。
+
+### Changed
+
+- 安装流程简化：`pip install` 插件 wheel 后直接启动服务端，网关不用再手动 clone / 配 / 起（前提是机器上有 Node.js 22+）。
+
+### Requires
+
+- 网关 v1.1.1（修复了全新 `npm install` 下 `RelayPlayer` 未导出导致网关启动崩溃的问题）。
+
 ## [1.0.19] - 2026-12-24
 
 仅文档与元数据，代码与 1.0.18 逐文件相同。

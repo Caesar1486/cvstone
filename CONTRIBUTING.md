@@ -26,7 +26,7 @@ python tests/test_registry.py
 - 一个提交只做一件事，标题写清楚改了什么（`fix: 挖掘坐标 y-64 重复扣减`）。不要写「优化」「完善」这类无法验证的措辞。
 - 每个包一个 `decode(r, ver)` / `encode(w, obj, ver)` 函数，版本差异写成 `ver >= <协议号>` 分支；协议号只增不改，包 ID 全局一致。
 - 改协议结构时先改 `schema/packets.py` 的 REGISTRY，再在 `tests/test_registry.py` 的 `SAMPLES` 里补一行样本。
-- 文档里的数字（`ok=642`、`好包 390 个区块`、`2662 字节`）要跟实际输出一致，改了代码就同步改文档。
+- 文档里的数字（`ok=642`、区块 390 个、2662 字节）要跟实际输出一致，改了代码就同步改文档。
 - 别提交 `__pycache__/`、`dist/`、`build/` 与运行期日志（`.gitignore` 已覆盖）。
 
 ## 目录
@@ -37,6 +37,7 @@ python tests/test_registry.py
 | `endstone_crossversion/translator.py` | 按 `(src, dst, 包名)` 调度翻译 |
 | `endstone_crossversion/schema/packets.py` | 所有包的 decode / encode 与 REGISTRY |
 | `endstone_crossversion/codec.py` | 服务端 2225 schema（含登录包、网关 AuthInput） |
+| `endstone_crossversion/gateway.py` | 内置网关：下载 Release、npm install、拉起 / 停止 |
 | `endstone_crossversion/blocks.py` | 运行时方块表：rid → name / state116 |
 | `endstone_crossversion/terrain.py` | 用 BDS 真实方块数据生成 1.16 v8 区块 |
 | `endstone_crossversion/schema/levelchunk.py` | v8 ↔ v1 子区块格式转换 |

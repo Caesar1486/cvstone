@@ -17,6 +17,7 @@ from endstone.plugin import Plugin
 from .blocks import RuntimeBlocks
 from .codec import CODEC, MISS
 from .config import Config
+from .gateway import GatewayLauncher
 from .primitives import Reader, Writer
 from .schema.packets import REGISTRY, move_player_encode, start_game_header
 from .translator import has_schema, packet_name, translate
@@ -87,6 +88,7 @@ class Bootstrap(Plugin):
         self._spawn: tuple[int, int, int] | None = None
         self._spawn_key: tuple[int, int] | None = None
         self._player_rids: dict[str, int] = {}
+        self._gateway: GatewayLauncher | None = None
 
     # ---------------------------------------------------------------- 生命周期
     def on_enable(self) -> None:
@@ -149,6 +151,13 @@ class Bootstrap(Plugin):
         except Exception:
             pass
         self.register_events(self)
+        if self.cfg.gateway_auto_launch:
+            try:
+                upstream_port = int(getattr(self.server, "port", 19132) or 19132)
+                self._gateway = GatewayLauncher(self.data_folder, self.logger.info, upstream_port, self.cfg)
+                self._gateway.start_async()
+            except Exception as exc:
+                self.logger.info(f"内置网关初始化失败 {type(exc).__name__}: {exc}")
         self.logger.info(
             f"CrossVersion 已启用：服务端 {self.server.minecraft_version}"
             f"（协议 {self.server.protocol_version} / 翻译目标 {CODEC.server_protocol}），"
@@ -158,6 +167,12 @@ class Bootstrap(Plugin):
             self.logger.info("当前为 monitor 模式：只统计，不改包")
 
     def on_disable(self) -> None:
+        if self._gateway is not None:
+            try:
+                self._gateway.stop()
+            except Exception:
+                pass
+            self._gateway = None
         self.logger.info("CrossVersion 已卸载")
 
     # ---------------------------------------------------------------- 事件

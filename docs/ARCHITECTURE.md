@@ -18,6 +18,10 @@ BDS 1.26.65 + Endstone 0.11.16 + 本插件（422 ⇄ 2225）
 1.26 客户端
 ```
 
+网关不用手动部署：插件启用时 `gateway.py` 会从网关仓库的 Release 下载源码、`npm install`，写一份
+`plugins/crossversion/gateway/config.json`，在 `listen_port`（默认 19140）起 `node proxy.js`；
+卸载插件时停掉。`upstream_port` 取服务端自己的端口（默认 19132）。
+
 ## 会话识别
 
 - `on_packet_receive` 在 `LOWEST` 优先级收到原始包。`RequestNetworkSettingsPacket(193)` 与
@@ -102,3 +106,4 @@ BDS 1.26.65 + Endstone 0.11.16 + 本插件（422 ⇄ 2225）
 | `terrain.py` | 用 BDS 真实方块数据生成 v8 区块 |
 | `primitives.py` | Reader / Writer：varint、bitflag、vec、blockpos 等原语 |
 | `rules.py` | 字段名拷贝覆盖不到的包，逐包显式规则 |
+| `gateway.py` | 内置网关：下载 Release、npm install、拉起 / 停止 `node proxy.js` |

@@ -30,8 +30,16 @@ drop_unsupported = true
 log_unknown = true
 
 [gateway]
-# 独立 RakNet 网关的会话元数据地址；留空 = 不使用网关。
-# 网关在 127.0.0.1:19135 提供 /session?port=<上游本地端口>
+# 插件启用时自动拉起 crossversion-raknet-gateway（需要本机有 Node.js 22+）。
+# 首次会从 GitHub Release 下载网关源码并 npm install 到 plugins/crossversion/gateway/。
+auto_launch = true
+# 旧客户端连这个端口；19140 已有服务在跑时不会再拉第二个
+listen_port = 19140
+# 上游 BDS 端口；0 = 用服务端自己的端口（通常 19132）
+upstream_port = 0
+# 从网关仓库拉哪个 release 的 zip
+release = "v1.1.1"
+# 网关的会话元数据地址，一般留空
 meta_url = ""
 """
 
@@ -46,6 +54,10 @@ class Config:
     drop_unsupported: bool = True
     log_unknown: bool = True
     gateway_meta_url: str = ""
+    gateway_auto_launch: bool = True
+    gateway_listen_port: int = 19140
+    gateway_upstream_port: int = 0
+    gateway_release: str = "v1.1.1"
 
     @classmethod
     def load(cls, path: Path) -> "Config":
@@ -65,7 +77,12 @@ class Config:
         cfg.passthrough_on_error = bool(behavior.get("passthrough_on_error", True))
         cfg.drop_unsupported = bool(behavior.get("drop_unsupported", True))
         cfg.log_unknown = bool(log.get("log_unknown", True))
-        cfg.gateway_meta_url = str(data.get("gateway", {}).get("meta_url", "")).strip()
+        gateway = data.get("gateway", {})
+        cfg.gateway_meta_url = str(gateway.get("meta_url", "")).strip()
+        cfg.gateway_auto_launch = bool(gateway.get("auto_launch", True))
+        cfg.gateway_listen_port = int(gateway.get("listen_port", 19140))
+        cfg.gateway_upstream_port = int(gateway.get("upstream_port", 0))
+        cfg.gateway_release = str(gateway.get("release", "v1.1.1")).strip() or "v1.1.1"
         return cfg
 
     def save(self, path: Path) -> None:
