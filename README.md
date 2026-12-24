@@ -76,7 +76,7 @@ endstone -s ~/server
 插件通过 `[project.entry-points."endstone"]` 自动注册，不需要手动改 `plugin.json`。
 让 1.16.201 进服还需要上面那个网关（19140 → 19132），单独装、单独跑，见网关仓库。
 
-`~/server/server.properties` 里检查这几项：
+验证时 `~/server/server.properties` 用的取值（1.16 链路按这套值测的）：
 
 ```properties
 server-port=19132
