@@ -1,0 +1,20 @@
+# CrossVersion 配置示例
+# 复制到 plugins/crossversion/config.toml 后按需修改。
+
+[general]
+enabled = true
+# translate = 实际翻译包；monitor = 只统计不改包
+mode = "translate"
+# 低于该协议的客户端不做处理；超出支持区间直接原样放行
+min_protocol = 291
+max_protocol = 2259
+
+[behavior]
+# 收包翻译失败时：true = 原样放行（更宽容），false = 丢弃
+passthrough_on_error = true
+# 发包无法翻译时丢弃（老客户端不认识的新包必须丢）
+drop_unsupported = true
+
+[log]
+# 每个（协议, 包）只提示一次，避免刷屏
+log_unknown = true

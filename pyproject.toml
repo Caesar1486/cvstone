@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-crossversion"
+version = "1.0.19"
+description = "Endstone 跨版本协议支持：把旧版 Bedrock 客户端翻译到 1.26 服务端协议，当前只维护 1.16.201（422）"
+requires-python = ">=3.12"
+dependencies = []
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Caesar1486" }]
+keywords = ["endstone", "minecraft", "bedrock", "crossversion", "protocol", "bds"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+]
+
+[project.urls]
+Homepage = "https://github.com/Caesar1486/endstone-crossversion"
+Source = "https://github.com/Caesar1486/endstone-crossversion"
+Issues = "https://github.com/Caesar1486/endstone-crossversion/issues"
+Changelog = "https://github.com/Caesar1486/endstone-crossversion/blob/master/CHANGELOG.md"
+
+[project.entry-points."endstone"]
+crossversion = "endstone_crossversion:Bootstrap"
+
+[tool.hatch.build.targets.wheel]
+packages = ["endstone_crossversion"]
