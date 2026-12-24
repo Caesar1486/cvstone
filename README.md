@@ -56,7 +56,7 @@ source ~/esproj/.venv/bin/activate
 pip install endstone==0.11.16
 
 # 从 Releases 下载 wheel；bedrock-protocol>=0.5.1 是 wheel 的依赖，pip 会一起装
-pip install endstone_crossversion-1.1.0-py3-none-any.whl
+pip install cvstone-1.1.1-py3-none-any.whl
 
 # 第一次启动会把 BDS 1.26.65 下载到 ~/server
 endstone -s ~/server
@@ -65,12 +65,12 @@ endstone -s ~/server
 启动日志里出现这行就是装好了：
 
 ```
-[crossversion] CrossVersion 已启用：服务端 26.65（协议 2225 / 翻译目标 2225），支持 291–2259，模式 translate
+[cvstone] CVStone 已启用：服务端 26.65（协议 2225 / 翻译目标 2225），支持 291–2259，模式 translate
 ```
 
 插件靠 `[project.entry-points."endstone"]` 注册，不用改 `plugin.json`。
 
-**网关不用手动装。** 插件启用时会从 [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway) 的 Release 下载网关源码到 `plugins/crossversion/gateway/`，`npm install`，然后在 19140 端口起 `node proxy.js`。需要机器上有 Node.js 22+；没有的话日志会提示一行，旧客户端就先连不上，照网关仓库的 README 手动装一个也行。19140 已经有网关在跑时，插件不会再起第二个。
+**网关不用手动装。** 插件启用时会从 [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway) 的 Release 下载网关源码到 `plugins/cvstone/gateway/`，`npm install`，然后在 19140 端口起 `node proxy.js`。需要机器上有 Node.js 22+；没有的话日志会提示一行，旧客户端就先连不上，照网关仓库的 README 手动装一个也行。19140 已经有网关在跑时，插件不会再起第二个。
 
 测 1.16 链路时用的 `~/server/server.properties`：
 
@@ -84,7 +84,7 @@ player-position-acceptance-threshold=0.5
 
 ## 配置
 
-首次启动会在 `plugins/crossversion/config.toml` 生成默认配置，也可以在仓库根目录复制 `config.example.toml`。
+首次启动会在 `plugins/cvstone/config.toml` 生成默认配置，也可以在仓库根目录复制 `config.example.toml`。
 
 ```toml
 [general]
@@ -107,21 +107,21 @@ upstream_port = 0      # 0 = 用服务端自己的端口
 release = "v1.1.1"     # 从网关仓库拉哪个 Release
 ```
 
-改完用 `/xv reload` 或重启服务端。
+改完用 `/cv reload` 或重启服务端。
 
 ## 命令
 
 | 命令 | 作用 |
 | --- | --- |
-| `/xv` / `/xv stats` | 收发、翻译、丢弃统计 |
-| `/xv on` | 切到 translate 模式 |
-| `/xv off` | 切到 monitor 模式（只统计） |
-| `/xv reload` | 重载 `config.toml` |
-| `/xv probe` | 加载出生点区块并采样方块表（调试） |
+| `/cv` / `/cv stats` | 收发、翻译、丢弃统计 |
+| `/cv on` | 切到 translate 模式 |
+| `/cv off` | 切到 monitor 模式（只统计） |
+| `/cv reload` | 重载 `config.toml` |
+| `/cv probe` | 加载出生点区块并采样方块表（调试） |
 
 ## 运行期文件
 
-都在 `plugins/crossversion/` 下：
+都在 `plugins/cvstone/` 下：
 
 - `block_cache.json`：运行时方块 ID → 名字 / 状态缓存。
 - `traffic.log`：按包记录收发与动作，最多 600 行。
@@ -152,7 +152,7 @@ release = "v1.1.1"     # 从网关仓库拉哪个 Release
 
 ```bash
 pip wheel . --no-deps -w dist
-# dist/endstone_crossversion-1.1.0-py3-none-any.whl
+# dist/cvstone-1.1.1-py3-none-any.whl
 ```
 
 ## 回归测试
@@ -177,7 +177,7 @@ python tests/test_registry.py
 ## 项目结构
 
 ```
-endstone_crossversion/
+cvstone/
   plugin.py            Endstone 入口：事件、会话、dig、命令
   translator.py        按 (src, dst, 包名) 调度翻译
   gateway.py           内置网关：下载、npm install、拉起 / 停止

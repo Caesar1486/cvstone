@@ -56,21 +56,21 @@ class Stats:
 
 class Bootstrap(Plugin):
     api_version = "0.11"
-    prefix = "crossversion"
+    prefix = "cvstone"
     description = "跨版本协议支持：把 1.21.20–1.26.70 的客户端翻译到当前服务端协议"
     authors = ["忧渊"]
     website = "https://github.com/Caesar1486"
 
     commands = {
-        "xv": {
+        "cv": {
             "description": "查看跨版本状态",
-            "usages": ["/xv", "/xv stats", "/xv on", "/xv off", "/xv reload", "/xv probe"],
-            "permissions": ["crossversion.command.xv"],
+            "usages": ["/cv", "/cv stats", "/cv on", "/cv off", "/cv reload", "/cv probe"],
+            "permissions": ["cvstone.command.cv"],
         }
     }
     permissions = {
-        "crossversion.command.xv": {
-            "description": "使用 /xv 命令",
+        "cvstone.command.cv": {
+            "description": "使用 /cv 命令",
             "default": "op",
         }
     }
@@ -143,7 +143,7 @@ class Bootstrap(Plugin):
         try:
             import os
             from .pack_install import install
-            root = os.environ.get("CROSSVERSION_SERVER_ROOT")
+            root = os.environ.get("CVSTONE_SERVER_ROOT")
             if root:
                 packs = install(root)
                 if packs:
@@ -159,7 +159,7 @@ class Bootstrap(Plugin):
             except Exception as exc:
                 self.logger.info(f"内置网关初始化失败 {type(exc).__name__}: {exc}")
         self.logger.info(
-            f"CrossVersion 已启用：服务端 {self.server.minecraft_version}"
+            f"CVStone 已启用：服务端 {self.server.minecraft_version}"
             f"（协议 {self.server.protocol_version} / 翻译目标 {CODEC.server_protocol}），"
             f"支持 {self.cfg.min_protocol}–{self.cfg.max_protocol}，模式 {self.cfg.mode}"
         )
@@ -173,7 +173,7 @@ class Bootstrap(Plugin):
             except Exception:
                 pass
             self._gateway = None
-        self.logger.info("CrossVersion 已卸载")
+        self.logger.info("CVStone 已卸载")
 
     # ---------------------------------------------------------------- 事件
     @event_handler(priority=EventPriority.MONITOR)
@@ -206,11 +206,11 @@ class Bootstrap(Plugin):
         if sub == "on":
             self.cfg.mode = "translate"
             self.cfg.save(self.data_folder / "config.toml")
-            sender.send_message("§aCrossVersion 已切换为 translate 模式")
+            sender.send_message("§aCVStone 已切换为 translate 模式")
         elif sub == "off":
             self.cfg.mode = "monitor"
             self.cfg.save(self.data_folder / "config.toml")
-            sender.send_message("§eCrossVersion 已切换为 monitor 模式（只统计）")
+            sender.send_message("§eCVStone 已切换为 monitor 模式（只统计）")
         elif sub == "reload":
             self.cfg = Config.load(self.data_folder / "config.toml")
             sender.send_message("§a配置已重载")
@@ -667,8 +667,8 @@ class Bootstrap(Plugin):
             self.stats.translated_out += 1
             self._traffic(protocol, event.packet_id, name, len(result), "trans")
             if name == "StartGamePacket":
-                self.logger.info(f"[crossversion] 已向协议 {protocol} 发送 StartGame 合成包（{len(result)} 字节）")
+                self.logger.info(f"[cvstone] 已向协议 {protocol} 发送 StartGame 合成包（{len(result)} 字节）")
             elif name == "LevelChunkPacket":
-                self.logger.info(f"[crossversion] 已向协议 {protocol} 发送区块包（{len(result)} 字节）")
+                self.logger.info(f"[cvstone] 已向协议 {protocol} 发送区块包（{len(result)} 字节）")
         else:
             self._traffic(protocol, event.packet_id, name, size, "pass")

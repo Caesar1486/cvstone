@@ -10,7 +10,7 @@ try:  # Python 3.11+
 except ModuleNotFoundError:  # pragma: no cover
     tomllib = None  # type: ignore[assignment]
 
-DEFAULT_TEMPLATE = """# CrossVersion 配置文件
+DEFAULT_TEMPLATE = """# CVStone 配置文件
 # mode: translate = 实际翻译包；monitor = 只统计不改包
 [general]
 enabled = true
@@ -31,7 +31,7 @@ log_unknown = true
 
 [gateway]
 # 插件启用时自动拉起 crossversion-raknet-gateway（需要本机有 Node.js 22+）。
-# 首次会从 GitHub Release 下载网关源码并 npm install 到 plugins/crossversion/gateway/。
+# 首次会从 GitHub Release 下载网关源码并 npm install 到 plugins/cvstone/gateway/。
 auto_launch = true
 # 旧客户端连这个端口；19140 已有服务在跑时不会再拉第二个
 listen_port = 19140

@@ -4,8 +4,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from endstone_crossversion.primitives import Reader, Writer
-from endstone_crossversion.schema.packets import REGISTRY
+from cvstone.primitives import Reader, Writer
+from cvstone.schema.packets import REGISTRY
 
 SAMPLES = {
     "TextPacket": {"type": 1, "needs_translation": False, "source": "a", "message": "b",

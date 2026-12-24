@@ -1,7 +1,7 @@
 """插件内置网关：启用时自动在 listen_port 拉起 crossversion-raknet-gateway。
 
 网关源码来自 https://github.com/Caesar1486/crossversion-raknet-gateway 的 Release。
-首次启用会下载 zip 并 npm install 到 plugins/crossversion/gateway/，之后直接复用。
+首次启用会下载 zip 并 npm install 到 plugins/cvstone/gateway/，之后直接复用。
 本机没有 Node.js 时只记一条日志，旧客户端仍需手动启动网关。
 """
 
@@ -48,7 +48,7 @@ class GatewayLauncher:
 
     # ------------------------------------------------------------------ public
     def start_async(self) -> None:
-        self._thread = threading.Thread(target=self._start, name="crossversion-gateway", daemon=True)
+        self._thread = threading.Thread(target=self._start, name="cvstone-gateway", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:

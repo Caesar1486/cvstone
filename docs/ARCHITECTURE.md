@@ -19,7 +19,7 @@ BDS 1.26.65 + Endstone 0.11.16 + 本插件（422 ⇄ 2225）
 ```
 
 网关不用手动部署：插件启用时 `gateway.py` 会从网关仓库的 Release 下载源码、`npm install`，写一份
-`plugins/crossversion/gateway/config.json`，在 `listen_port`（默认 19140）起 `node proxy.js`；
+`plugins/cvstone/gateway/config.json`，在 `listen_port`（默认 19140）起 `node proxy.js`；
 卸载插件时停掉。`upstream_port` 取服务端自己的端口（默认 19132）。
 
 ## 会话识别

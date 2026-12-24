@@ -3,11 +3,25 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] - 2026-12-25
+
+内部标识统一成 CVStone：插件名、Python 包名、数据目录、命令、环境变量、日志前缀、资源包文件名全部换成新名字，和资源页、仓库名对齐。
+
+### Changed
+
+- Python 包 `endstone_crossversion` → `cvstone`，入口点 `crossversion` → `cvstone`。
+- 数据目录 `plugins/crossversion/` → `plugins/cvstone/`。
+- 命令 `/xv` → `/cv`（权限 `cvstone.command.cv`）。
+- 环境变量 `CROSSVERSION_SERVER_ROOT` → `CVSTONE_SERVER_ROOT`。
+- 日志前缀 `[crossversion]` → `[cvstone]`，启用 / 卸载 / 模式切换提示里的名字改成 `CVStone`。
+- 内置资源包 `crossversion-*.mcpack` → `cvstone-*.mcpack`，包名 `cvstone-pack`。
+- 网关线程名 `cvstone-gateway`。网关仓库 `crossversion-raknet-gateway` 名字没动，两版共用。
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
 
-- 内置网关：插件启用时从 [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway) 的 Release 下载源码到 `plugins/crossversion/gateway/`，自动 `npm install` 并在 `listen_port`（默认 19140）拉起 `node proxy.js`；卸载时停止。19140 已有服务时跳过。
+- 内置网关：插件启用时从 [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway) 的 Release 下载源码到 `plugins/cvstone/gateway/`，自动 `npm install` 并在 `listen_port`（默认 19140）拉起 `node proxy.js`；卸载时停止。19140 已有服务时跳过。
 - 配置新增 `[gateway]`：`auto_launch`、`listen_port`、`upstream_port`、`release`（默认 `v1.1.1`）。
 - `gateway.py`：下载 zip、检查 Node/npm、写网关 `config.json`、启动后检查进程是否存活并记录 `gateway.out` 尾部。
 

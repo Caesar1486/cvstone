@@ -33,13 +33,13 @@ python tests/test_registry.py
 
 | 路径 | 职责 |
 | --- | --- |
-| `endstone_crossversion/plugin.py` | Endstone 入口：事件钩子、会话记录、dig、命令 |
-| `endstone_crossversion/translator.py` | 按 `(src, dst, 包名)` 调度翻译 |
-| `endstone_crossversion/schema/packets.py` | 所有包的 decode / encode 与 REGISTRY |
-| `endstone_crossversion/codec.py` | 服务端 2225 schema（含登录包、网关 AuthInput） |
-| `endstone_crossversion/gateway.py` | 内置网关：下载 Release、npm install、拉起 / 停止 |
-| `endstone_crossversion/blocks.py` | 运行时方块表：rid → name / state116 |
-| `endstone_crossversion/terrain.py` | 用 BDS 真实方块数据生成 1.16 v8 区块 |
-| `endstone_crossversion/schema/levelchunk.py` | v8 ↔ v1 子区块格式转换 |
-| `endstone_crossversion/config.py` | `config.toml` 读写 |
+| `cvstone/plugin.py` | Endstone 入口：事件钩子、会话记录、dig、命令 |
+| `cvstone/translator.py` | 按 `(src, dst, 包名)` 调度翻译 |
+| `cvstone/schema/packets.py` | 所有包的 decode / encode 与 REGISTRY |
+| `cvstone/codec.py` | 服务端 2225 schema（含登录包、网关 AuthInput） |
+| `cvstone/gateway.py` | 内置网关：下载 Release、npm install、拉起 / 停止 |
+| `cvstone/blocks.py` | 运行时方块表：rid → name / state116 |
+| `cvstone/terrain.py` | 用 BDS 真实方块数据生成 1.16 v8 区块 |
+| `cvstone/schema/levelchunk.py` | v8 ↔ v1 子区块格式转换 |
+| `cvstone/config.py` | `config.toml` 读写 |
 | `tests/test_registry.py` | 包级 encode→decode→encode 字节一致性 |
