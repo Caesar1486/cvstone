@@ -1,17 +1,17 @@
-# Endstone CrossVersion
+# EndCross
 
 ![1.16.201 客户端经网关进服后的出生点地形](preview/spawn_topview.png)
 
-Endstone 插件，给 BDS 1.26.65（协议 2225）加上 1.16.201（协议 422）客户端支持。1.16 客户端连 19140，1.26 客户端直连 19132。
+EndCross 是 Endstone 插件，给 BDS 1.26.65（协议 2225）加上 1.16.201（协议 422）客户端支持。1.16 客户端连 19140，1.26 客户端直连 19132。
 
 ## English
 
-Endstone plugin that adds Bedrock 1.16.201 (protocol 422) support to a 1.26.65 (protocol 2225) BDS server. Legacy clients connect to port 19140, served by [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway), which the plugin downloads and starts on enable. 1.26 clients keep using 19132 directly.
+EndCross is an Endstone plugin that adds Bedrock 1.16.201 (protocol 422) support to a 1.26.65 (protocol 2225) BDS server. Legacy clients connect to port 19140, served by [crossversion-raknet-gateway](https://github.com/Caesar1486/crossversion-raknet-gateway), which the plugin downloads and starts on enable. 1.26 clients keep using 19132 directly.
 
 The plugin translates game packets between 422 and 2225 (login, StartGame 419, resource packs, text / player / entity packets), rebuilds v8 sub-chunks from the live world, and handles block breaking forwarded by the gateway. Codecs are in `schema/packets.py`; architecture in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); design notes in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-[![Build Check](https://github.com/Caesar1486/endstone-crossversion/actions/workflows/ci.yml/badge.svg)](https://github.com/Caesar1486/endstone-crossversion/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Caesar1486/endstone-crossversion)](https://github.com/Caesar1486/endstone-crossversion/releases)
+[![Build Check](https://github.com/Caesar1486/endcross/actions/workflows/ci.yml/badge.svg)](https://github.com/Caesar1486/endcross/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Caesar1486/endcross)](https://github.com/Caesar1486/endcross/releases)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Endstone](https://img.shields.io/badge/Endstone-0.11.16-lightgrey.svg)
 ![BDS](https://img.shields.io/badge/BDS-1.26.65%20%2F%20protocol%202225-lightgrey.svg)
