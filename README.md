@@ -53,15 +53,16 @@ Packet codecs are pure Python (`schema/packets.py`), branched by `ver >= <protoc
 | 0.11.17 | 1.26.70 | 2259 |
 | 0.11.18 | 1.26.71 | 2259 |
 
-另需 `bedrock-protocol>=0.5.1`（EndstoneMC 的 Python 协议库，`pip install` 时会随 wheel 的依赖一起装上）。
+另需 `bedrock-protocol==0.5.1`（EndstoneMC 的 Python 协议库；endstone 不会帮你装，wheel 的依赖里写了它）。
 
 ```bash
 python3.12 -m venv ~/esproj/.venv
 source ~/esproj/.venv/bin/activate
-pip install endstone==0.11.16
+pip install endstone==0.11.16 bedrock-protocol==0.5.1
 
 # 从 Releases 下载 wheel（或自行构建，见下文）
-pip install --force-reinstall --no-deps endstone_crossversion-1.0.19-py3-none-any.whl
+# wheel 已声明 bedrock-protocol 依赖，重复安装会覆盖旧版
+pip install --force-reinstall endstone_crossversion-1.0.19-py3-none-any.whl
 
 # 第一次启动会把 BDS 1.26.65 下载到 ~/server（加 -y 免确认）
 endstone -s ~/server
