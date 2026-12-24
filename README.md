@@ -173,7 +173,7 @@ python tests/test_registry.py
 | 1.16.201 经网关 19140（模拟客户端） | `start_game=true spawn=true chunks=390`，区块平均 2662 字节，首块 1439 |
 | 1.26.60 直连 19132 | `start_game=true spawn=true chunks=390` |
 | 1.16 挖掘（经网关，模拟） | `start_break (-24,71,-68)` → `[dig] start (-24, 71, -68) face=0` → `[dig] 破坏 minecraft:grass_block @(-24,71,-68) 60 tick` → 客户端收到 `UpdateBlock` / `AddItemEntity` |
-| 网关 auth 位置 | 174 条 auth 日志 `pos.y` 稳定 74.62，无跳变 |
+| 网关 auth 位置 | 最近 350 条 auth 日志 `pos.y` 稳定 74.62，无跳变 |
 | 真机 1.16.201 | 未做 |
 
 ## 项目结构
