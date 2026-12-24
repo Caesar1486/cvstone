@@ -2,7 +2,7 @@
 
 ![1.16.201 客户端经网关进服后的出生点地形](preview/spawn_topview.png)
 
-Endstone 插件，给 BDS 1.26.65（协议 2225）加上 1.16.201（协议 422）客户端支持。1.16 客户端连 19140，1.26 客户端照旧直连 19132。
+Endstone 插件，给 BDS 1.26.65（协议 2225）加上 1.16.201（协议 422）客户端支持。1.16 客户端连 19140，1.26 客户端直连 19132。
 
 ## English
 
@@ -28,7 +28,7 @@ The plugin translates game packets between 422 and 2225 (login, StartGame 419, r
 | 1.12.0 | 361 | 搁置 |
 | 1.7.0 – 1.11.0 | 291 – 360 | 搁置 |
 
-插件只接管 `min_protocol`–`max_protocol` 区间内的客户端，区间外原样放行。
+插件只接管 `min_protocol`–`max_protocol` 区间内的客户端，区间外不动。
 
 ## 工作方式
 
