@@ -19,14 +19,7 @@
 
 ## [1.1.1] - 2026-12-25
 
-### Changed
-
-- Python 包 `endstone_crossversion` → `cvstone`，入口点 `crossversion` → `cvstone`。
-- 数据目录 `plugins/crossversion/` → `plugins/cvstone/`。
-- 命令 `/xv` → `/cv`（权限 `cvstone.command.cv`）。
-- 环境变量 `CROSSVERSION_SERVER_ROOT` → `CVSTONE_SERVER_ROOT`。
-- 日志前缀 `[crossversion]` → `[cvstone]`，启用 / 卸载 / 模式切换提示里的名字改成 `CVStone`。
-- 内置资源包 `crossversion-*.mcpack` → `cvstone-*.mcpack`，包名 `cvstone-pack`。
+- 命令改为 `/cv`（权限 `cvstone.command.cv`），数据目录 `plugins/cvstone/`，环境变量 `CVSTONE_SERVER_ROOT`。升级前把 `plugins/crossversion/config.toml` 复制到 `plugins/cvstone/`。
 
 ## [1.1.0] - 2026-12-24
 
