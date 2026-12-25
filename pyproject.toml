@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "cvstone"
-version = "1.1.1"
+name = "endstone-cvstone"
+version = "1.2.0"
 description = "Endstone 跨版本协议支持：把旧版 Bedrock 客户端翻译到 1.26 服务端协议，当前只维护 1.16.201（422）"
 requires-python = ">=3.12"
 dependencies = ["bedrock-protocol>=0.5.1"]
@@ -15,6 +15,8 @@ keywords = ["endstone", "minecraft", "bedrock", "cvstone", "crossversion", "prot
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Games/Entertainment",
 ]
 

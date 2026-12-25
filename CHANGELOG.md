@@ -3,9 +3,21 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-## [1.1.1] - 2026-12-25
+## [1.2.0] - 2026-12-25
 
-内部标识统一成 CVStone：插件名、Python 包名、数据目录、命令、环境变量、日志前缀、资源包文件名全部换成新名字，和资源页、仓库名对齐。
+### Changed
+
+- 发行包名改为 `endstone-cvstone`（Endstone 0.11.18 起要求发行包名是 `endstone-<入口名>`，旧名 `cvstone` 会被拒绝加载）。import 名 `cvstone`、数据目录、命令、权限都没变。
+- Python 支持 3.12 – 3.14，补上 3.13 / 3.14 分类；三个版本都跑过 `tests/test_registry.py`。
+- 支持范围写到 Endstone 0.11.18 / BDS 1.26.71：插件能在 0.11.18 上加载并启用。BDS 1.26.70 起服务端只走 NetherNet（19132 是 HTTP 信令 + WebRTC），网关回连 19132 的 RakNet 连不上，1.16 客户端那条链路仍要服务端开 RakNet（Endstone 0.11.16 + BDS 1.26.65）。
+- 内置网关默认拉 v1.1.2。
+
+### Fixed
+
+- 找不到 PATH 里的 Node 时，内置网关会继续看 `/opt/nodejs/*/bin/node`、`~/.nvm/versions/node/*/bin/node` 等常见安装位置，也可以用环境变量 `CVSTONE_NODE` 指定（Endstone 0.11.16 的 CLI 会把服务器进程的 PATH 改写成 Python 的 `sys.path`）。
+- 网关 v1.1.2：干净 `npm install` 下上游 Client 没用 `upstream_version`，连 19132 被断开（`Server closed connection: 25`）。
+
+## [1.1.1] - 2026-12-25
 
 ### Changed
 
@@ -15,7 +27,6 @@
 - 环境变量 `CROSSVERSION_SERVER_ROOT` → `CVSTONE_SERVER_ROOT`。
 - 日志前缀 `[crossversion]` → `[cvstone]`，启用 / 卸载 / 模式切换提示里的名字改成 `CVStone`。
 - 内置资源包 `crossversion-*.mcpack` → `cvstone-*.mcpack`，包名 `cvstone-pack`。
-- 网关线程名 `cvstone-gateway`。网关仓库 `crossversion-raknet-gateway` 名字没动，两版共用。
 
 ## [1.1.0] - 2026-12-24
 

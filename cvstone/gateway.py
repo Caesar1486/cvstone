@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import glob
 import json
 import os
 import shutil
@@ -34,6 +35,60 @@ def port_in_use(port: int, host: str = "0.0.0.0") -> bool:
         return True
     finally:
         probe.close()
+
+
+def find_node() -> str | None:
+    """找 Node.js。PATH 里没有时再看几个常见安装位置（有的启动器会改写 PATH）。"""
+    node = shutil.which("node")
+    if node:
+        return node
+    env_node = os.environ.get("CVSTONE_NODE", "").strip()
+    if env_node and Path(env_node).exists():
+        return env_node
+    home = Path.home()
+    found: list[str] = []
+    for pattern in (
+        "/usr/local/bin/node",
+        "/usr/bin/node",
+        "/opt/homebrew/bin/node",
+        "/opt/nodejs/*/bin/node",
+        str(home / ".nvm/versions/node/*/bin/node"),
+        str(home / ".volta/bin/node"),
+        str(home / ".local/bin/node"),
+        "C:/Program Files/nodejs/node.exe",
+        "C:/Program Files (x86)/nodejs/node.exe",
+    ):
+        found.extend(glob.glob(pattern))
+    return sorted(found)[-1] if found else None
+
+
+def find_npm(node: str) -> str | None:
+    npm = shutil.which("npm") or shutil.which("npm.cmd")
+    if npm:
+        return npm
+    for name in ("npm", "npm.cmd"):
+        cand = Path(node).with_name(name)
+        if cand.exists():
+            return str(cand)
+    return None
+
+
+def gateway_env(node: str) -> dict[str, str]:
+    """给 npm / 网关进程的环境变量。有的启动器把 PATH 改得只剩 Python 路径，这里补回 Node 目录和系统目录。"""
+    env = os.environ.copy()
+    extra = str(Path(node).parent)
+    if os.name == "nt":
+        extra += os.pathsep + os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32")
+    else:
+        extra += os.pathsep + "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    seen: set[str] = set()
+    parts: list[str] = []
+    for part in (extra + os.pathsep + env.get("PATH", "")).split(os.pathsep):
+        if part and part not in seen:
+            seen.add(part)
+            parts.append(part)
+    env["PATH"] = os.pathsep.join(parts)
+    return env
 
 
 class GatewayLauncher:
@@ -72,11 +127,11 @@ class GatewayLauncher:
         if port_in_use(listen_port):
             self.log(f"127.0.0.1:{listen_port} 已有服务在监听，不再拉起网关")
             return
-        node = shutil.which("node")
+        node = find_node()
         if not node:
             self.log("未找到 Node.js（需要 22+），跳过内置网关；旧客户端需手动启动 crossversion-raknet-gateway")
             return
-        npm = shutil.which("npm") or str(Path(node).with_name("npm"))
+        npm = find_npm(node)
         try:
             self._ensure_files()
             if not self._ensure_deps(node, npm):
@@ -114,24 +169,23 @@ class GatewayLauncher:
         shutil.rmtree(tmp, ignore_errors=True)
         self.log(f"网关源码已解压到 {self.gateway_dir}")
 
-    def _ensure_deps(self, node: str, npm: str) -> bool:
-        if (self.gateway_dir / "node_modules" / "bedrock-protocol").exists():
+    def _ensure_deps(self, node: str, npm: str | None) -> bool:
+        if (self.gateway_dir / "node_modules" / "bedrock-protocol" / "index.js").exists():
             return True
-        if not Path(npm).exists() and shutil.which("npm") is None:
+        if not npm:
             self.log(f"找到 node ({node}) 但没有 npm，无法安装网关依赖")
             return False
-        env = os.environ.copy()
-        env["PATH"] = str(Path(node).parent) + os.pathsep + env.get("PATH", "")
+        env = gateway_env(node)
         self.log("正在安装网关依赖（npm install，首次约 1–2 分钟）")
         done = subprocess.run(
             [npm, "install", "--no-audit", "--no-fund"],
-            cwd=str(self.gateway_dir), env=env, capture_output=True, text=True, timeout=600,
+            cwd=str(self.gateway_dir), env=env, capture_output=True, encoding="utf-8", errors="replace", timeout=600,
         )
         if done.returncode != 0:
             tail = (done.stderr or done.stdout or "").strip().splitlines()[-5:]
             self.log("npm install 失败: " + " | ".join(tail))
             return False
-        return (self.gateway_dir / "node_modules" / "bedrock-protocol").exists()
+        return (self.gateway_dir / "node_modules" / "bedrock-protocol" / "index.js").exists()
 
     def _write_config(self) -> None:
         port = self.cfg.gateway_upstream_port or self.upstream_port
@@ -155,7 +209,10 @@ class GatewayLauncher:
     def _spawn(self, node: str) -> None:
         out_path = self.gateway_dir / "gateway.out"
         out = open(out_path, "a", encoding="utf-8")
-        kwargs: dict = {"cwd": str(self.gateway_dir), "stdout": out, "stderr": subprocess.STDOUT}
+        kwargs: dict = {
+            "cwd": str(self.gateway_dir), "stdout": out, "stderr": subprocess.STDOUT,
+            "env": gateway_env(node),
+        }
         if os.name == "nt":
             kwargs["creationflags"] = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
         else:

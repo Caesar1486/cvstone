@@ -57,7 +57,7 @@ class Stats:
 class Bootstrap(Plugin):
     api_version = "0.11"
     prefix = "cvstone"
-    description = "跨版本协议支持：把 1.21.20–1.26.70 的客户端翻译到当前服务端协议"
+    description = "跨版本协议支持：把 1.21.20–1.26.71 的客户端翻译到当前服务端协议"
     authors = ["忧渊"]
     website = "https://github.com/Caesar1486"
 
