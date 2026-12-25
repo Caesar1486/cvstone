@@ -3,6 +3,16 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 规范，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-25
+
+### Changed
+
+- 内置网关默认拉 v1.1.3（auth 日志降频）。
+
+### Fixed
+
+- 解压网关源码包前检查每个条目的路径，越界条目整包拒绝。
+
 ## [1.2.0] - 2026-12-25
 
 ### Changed

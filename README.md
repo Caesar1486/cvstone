@@ -67,7 +67,7 @@ pip install endstone==0.11.16
 
 # wheel 在 GitHub Releases：https://github.com/Caesar1486/cvstone/releases
 # bedrock-protocol>=0.5.1 是它的依赖，pip 会一起装
-pip install endstone_cvstone-1.2.0-py3-none-any.whl
+pip install endstone_cvstone-1.2.1-py3-none-any.whl
 
 # 第一次启动会把 BDS 1.26.65 下载到 ~/server
 endstone -s ~/server -y
@@ -116,7 +116,7 @@ log_unknown = true            # 每个（协议, 包）只提示一次
 auto_launch = true     # 启用时自动拉起网关（需要 Node.js 22+）
 listen_port = 19140    # 旧客户端连的端口
 upstream_port = 0      # 0 = 用服务端自己的端口
-release = "v1.1.2"     # 从网关仓库拉哪个 Release
+release = "v1.1.3"     # 从网关仓库拉哪个 Release
 ```
 
 改完用 `/cv reload` 或重启服务端。
@@ -164,7 +164,7 @@ release = "v1.1.2"     # 从网关仓库拉哪个 Release
 
 ```bash
 pip wheel . --no-deps -w dist
-# dist/endstone_cvstone-1.2.0-py3-none-any.whl
+# dist/endstone_cvstone-1.2.1-py3-none-any.whl
 ```
 
 ## 回归测试

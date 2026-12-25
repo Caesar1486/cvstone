@@ -38,7 +38,7 @@ listen_port = 19140
 # 上游 BDS 端口；0 = 用服务端自己的端口（通常 19132）
 upstream_port = 0
 # 从网关仓库拉哪个 release 的 zip
-release = "v1.1.2"
+release = "v1.1.3"
 # 网关的会话元数据地址，一般留空
 meta_url = ""
 """
@@ -57,7 +57,7 @@ class Config:
     gateway_auto_launch: bool = True
     gateway_listen_port: int = 19140
     gateway_upstream_port: int = 0
-    gateway_release: str = "v1.1.2"
+    gateway_release: str = "v1.1.3"
 
     @classmethod
     def load(cls, path: Path) -> "Config":
@@ -82,7 +82,7 @@ class Config:
         cfg.gateway_auto_launch = bool(gateway.get("auto_launch", True))
         cfg.gateway_listen_port = int(gateway.get("listen_port", 19140))
         cfg.gateway_upstream_port = int(gateway.get("upstream_port", 0))
-        cfg.gateway_release = str(gateway.get("release", "v1.1.2")).strip() or "v1.1.2"
+        cfg.gateway_release = str(gateway.get("release", "v1.1.3")).strip() or "v1.1.3"
         return cfg
 
     def save(self, path: Path) -> None:

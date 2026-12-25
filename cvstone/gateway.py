@@ -91,6 +91,16 @@ def gateway_env(node: str) -> dict[str, str]:
     return env
 
 
+def _safe_extract(zf: zipfile.ZipFile, dest: Path) -> None:
+    """解压前逐条检查，条目跑出目标目录就拒绝整包。"""
+    root = dest.resolve()
+    for name in zf.namelist():
+        target = (root / name).resolve()
+        if target != root and root not in target.parents:
+            raise RuntimeError(f"网关压缩包里有越界路径：{name}")
+    zf.extractall(root)
+
+
 class GatewayLauncher:
     def __init__(self, data_folder: Path, log, upstream_port: int, cfg) -> None:
         self.data_folder = Path(data_folder)
@@ -152,7 +162,7 @@ class GatewayLauncher:
         with urllib.request.urlopen(url, timeout=60) as resp:
             zip_path.write_bytes(resp.read())
         with zipfile.ZipFile(zip_path) as zf:
-            zf.extractall(tmp / "x")
+            _safe_extract(zf, tmp / "x")
         src = None
         for candidate in (tmp / "x").rglob("proxy.js"):
             src = candidate.parent
